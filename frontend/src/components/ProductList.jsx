@@ -99,10 +99,34 @@ function ProductModal({ product, onClose, onSaved, toast }) {
   );
 }
 
+// ─── Stock Level Progress Bar ─────────────────────────────────────────────────
+function StockBar({ quantity, maxStock = 100 }) {
+  const pct = Math.min((quantity / maxStock) * 100, 100);
+  const color =
+    quantity === 0 ? 'var(--danger)' :
+    quantity <= 5  ? 'var(--warning)' :
+    quantity <= 20 ? '#f97316' :
+                     'var(--success)';
+  return (
+    <div className="stock-bar-container">
+      <div className="stock-bar-track">
+        <div
+          className="stock-bar-fill"
+          style={{ width: `${pct}%`, background: color }}
+        />
+      </div>
+      <span className="stock-bar-label" style={{ color }}>
+        {quantity} <span className="text-muted" style={{ fontSize: 11 }}>units</span>
+      </span>
+    </div>
+  );
+}
+
 // ─── Main Products List ───────────────────────────────────────────────────────
 export default function ProductList({ toast }) {
   const { data: products, loading, error, reload } = useFetch(api.getProducts);
-  const [modal, setModal] = useState(null); // null | 'add' | product object
+  const [modal, setModal] = useState(null);
+  const [search, setSearch] = useState('');
 
   async function handleDelete(product) {
     if (!window.confirm(`Delete product "${product.name}"? This cannot be undone.`)) return;
@@ -117,6 +141,16 @@ export default function ProductList({ toast }) {
 
   function closeModal() { setModal(null); }
   function afterSave() { closeModal(); reload(); }
+
+  // Filter products based on search
+  const filtered = products?.filter(p => {
+    if (!search.trim()) return true;
+    const q = search.toLowerCase();
+    return p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q);
+  }) || [];
+
+  // Calculate max stock for progress bar scaling
+  const maxStock = products?.length ? Math.max(...products.map(p => p.quantity_in_stock), 50) : 50;
 
   if (loading) return <div className="spinner-container"><div className="spinner" /></div>;
   if (error) return <div className="empty-state"><div className="empty-icon">❌</div><div className="empty-title">Failed to load products</div><p className="empty-text">{error}</p></div>;
@@ -137,15 +171,35 @@ export default function ProductList({ toast }) {
         <div className="table-header">
           <div>
             <div className="table-title">Product Inventory</div>
-            <div className="table-meta">{products?.length || 0} products total</div>
+            <div className="table-meta">
+              {filtered.length === products?.length
+                ? `${products?.length || 0} products total`
+                : `${filtered.length} of ${products?.length} products`
+              }
+            </div>
+          </div>
+          {/* ── Search Bar ── */}
+          <div className="search-box">
+            <span className="search-icon">🔍</span>
+            <input
+              type="text"
+              className="search-input"
+              placeholder="Search by name or SKU..."
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+              id="product-search"
+            />
+            {search && (
+              <button className="search-clear" onClick={() => setSearch('')} title="Clear search">✕</button>
+            )}
           </div>
         </div>
 
-        {!products?.length ? (
+        {!filtered.length ? (
           <div className="empty-state">
-            <div className="empty-icon">📦</div>
-            <div className="empty-title">No products yet</div>
-            <p className="empty-text">Click "Add Product" to get started.</p>
+            <div className="empty-icon">{search ? '🔍' : '📦'}</div>
+            <div className="empty-title">{search ? 'No products match your search' : 'No products yet'}</div>
+            <p className="empty-text">{search ? `No results for "${search}"` : 'Click "Add Product" to get started.'}</p>
           </div>
         ) : (
           <table>
@@ -154,13 +208,13 @@ export default function ProductList({ toast }) {
                 <th>Product</th>
                 <th>SKU</th>
                 <th>Price</th>
-                <th>Stock</th>
+                <th>Stock Level</th>
                 <th>Status</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody>
-              {products.map(p => (
+              {filtered.map(p => (
                 <tr key={p.id}>
                   <td>
                     <div style={{ fontWeight: 600 }}>{p.name}</div>
@@ -168,11 +222,8 @@ export default function ProductList({ toast }) {
                   </td>
                   <td><span className="text-mono text-accent">{p.sku}</span></td>
                   <td><span style={{ fontWeight: 600 }}>₹{p.price.toFixed(2)}</span></td>
-                  <td>
-                    <span style={{ fontWeight: 600, color: p.quantity_in_stock <= 5 ? 'var(--warning)' : 'var(--text-primary)' }}>
-                      {p.quantity_in_stock}
-                    </span>
-                    <span className="text-muted" style={{ fontSize: 12 }}> units</span>
+                  <td style={{ minWidth: 160 }}>
+                    <StockBar quantity={p.quantity_in_stock} maxStock={maxStock} />
                   </td>
                   <td>
                     {p.quantity_in_stock === 0

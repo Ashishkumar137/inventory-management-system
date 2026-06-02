@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import Dashboard from './components/Dashboard';
 import ProductList from './components/ProductList';
 import CustomerList from './components/CustomerList';
@@ -43,6 +43,17 @@ export default function App() {
   const [activePage, setActivePage] = useState('dashboard');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { toasts, toast, removeToast } = useToast();
+
+  // ── Dark/Light Mode ──
+  const [darkMode, setDarkMode] = useState(() => {
+    const saved = localStorage.getItem('ordernest-theme');
+    return saved ? saved === 'dark' : false; // Default: light
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light');
+    localStorage.setItem('ordernest-theme', darkMode ? 'dark' : 'light');
+  }, [darkMode]);
 
   const renderPage = () => {
     switch (activePage) {
@@ -122,6 +133,17 @@ export default function App() {
             <span className="top-bar-title">{PAGE_TITLES[activePage]}</span>
           </div>
           <div className="top-bar-right">
+            {/* ── Theme Toggle ── */}
+            <button
+              className="theme-toggle"
+              onClick={() => setDarkMode(d => !d)}
+              title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              id="theme-toggle-btn"
+            >
+              <span className={`theme-toggle-icon ${darkMode ? 'dark' : 'light'}`}>
+                {darkMode ? '🌙' : '☀️'}
+              </span>
+            </button>
             <div className="status-dot" title="System Online" />
             <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>System Online</span>
           </div>
