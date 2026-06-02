@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
 
-export default function Dashboard({ toast }) {
+export default function Dashboard({ toast, navigate }) {
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -25,24 +25,28 @@ export default function Dashboard({ toast }) {
       icon: '📦',
       value: stats.total_products,
       label: 'Total Products',
+      page: 'products',
       style: { '--stat-bg': 'rgba(249,115,22,0.1)', '--stat-border': 'rgba(249,115,22,0.35)' },
     },
     {
       icon: '👥',
       value: stats.total_customers,
       label: 'Total Customers',
+      page: 'customers',
       style: { '--stat-bg': 'rgba(37,99,235,0.08)', '--stat-border': 'rgba(37,99,235,0.3)' },
     },
     {
       icon: '🛒',
       value: stats.total_orders,
       label: 'Total Orders',
+      page: 'orders',
       style: { '--stat-bg': 'rgba(22,163,74,0.08)', '--stat-border': 'rgba(22,163,74,0.3)' },
     },
     {
       icon: '⚠️',
       value: stats.low_stock_products?.length || 0,
       label: 'Low Stock Alerts',
+      page: 'products',
       style: { '--stat-bg': 'rgba(217,119,6,0.1)', '--stat-border': 'rgba(217,119,6,0.35)' },
     },
   ];
@@ -58,7 +62,7 @@ export default function Dashboard({ toast }) {
 
       <div className="stats-grid">
         {statCards.map((s) => (
-          <div className="stat-card" key={s.label} style={s.style}>
+          <div className="stat-card" key={s.label} style={s.style} onClick={() => navigate(s.page)}>
             <div className="stat-icon">{s.icon}</div>
             <div className="stat-info">
               <div className="stat-value">{s.value}</div>

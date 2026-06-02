@@ -57,11 +57,11 @@ export default function App() {
 
   const renderPage = () => {
     switch (activePage) {
-      case 'dashboard': return <Dashboard toast={toast} />;
+      case 'dashboard': return <Dashboard toast={toast} navigate={navigate} />;
       case 'products':  return <ProductList toast={toast} />;
       case 'customers': return <CustomerList toast={toast} />;
       case 'orders':    return <OrderList toast={toast} />;
-      default:          return <Dashboard toast={toast} />;
+      default:          return <Dashboard toast={toast} navigate={navigate} />;
     }
   };
 
@@ -83,7 +83,7 @@ export default function App() {
       {/* ── Sidebar ── */}
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-logo">
-          <div className="logo-mark">
+          <div className="logo-mark" onClick={() => navigate('dashboard')}>
             <div className="logo-icon">
               <img src="/logo.png?v=5" alt="OrderNest" style={{ width: 46, height: 46, borderRadius: 10, objectFit: 'contain' }} />
             </div>

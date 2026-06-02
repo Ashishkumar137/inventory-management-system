@@ -149,6 +149,18 @@ body {
   align-items: center;
   gap: 10px;
   text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition);
+  user-select: none;
+}
+
+.logo-mark:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.logo-mark:active {
+  transform: translateY(0);
 }
 
 .logo-icon {
@@ -441,6 +453,7 @@ body {
   gap: 20px;
   transition: var(--transition-slow);
   position: relative;
+  cursor: pointer;
   overflow: hidden;
   animation: cardEntrance 0.5s ease-out both;
 }
