@@ -73,10 +73,10 @@ export default function App() {
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-logo">
           <div className="logo-mark">
-            <div className="logo-icon">📦</div>
+            <div className="logo-icon">🪺</div>
             <div>
-              <div className="logo-text">InventoryOS</div>
-              <div className="logo-sub">Management System</div>
+              <div className="logo-text">OrderNest</div>
+              <div className="logo-sub">Inventory & Orders</div>
             </div>
           </div>
         </div>
@@ -98,9 +98,9 @@ export default function App() {
 
         <div className="sidebar-footer">
           <div style={{ marginBottom: 4, fontWeight: 600, color: 'var(--text-secondary)', fontSize: 12 }}>
-            InventoryOS v1.0.0
+            OrderNest v1.0.0
           </div>
-          <div>Production-Ready System</div>
+          <div>Inventory & Order Management</div>
         </div>
       </aside>
 

@@ -31,13 +31,13 @@ def wait_for_db(retries: int = 15, delay: int = 2):
 async def lifespan(app: FastAPI):
     """FastAPI lifespan: runs startup logic before serving, teardown after."""
     # ── Startup ──────────────────────────────────────────────────────────────
-    print("🚀 Starting up InventoryOS...", flush=True)
+    print("🚀 Starting up OrderNest...", flush=True)
     wait_for_db()
     Base.metadata.create_all(bind=engine)
     print("✅ Database tables created/verified.", flush=True)
     yield
     # ── Shutdown ─────────────────────────────────────────────────────────────
-    print("🛑 Shutting down InventoryOS.", flush=True)
+    print("🛑 Shutting down OrderNest.", flush=True)
 
 
 app = FastAPI(
