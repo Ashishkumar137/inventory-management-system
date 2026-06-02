@@ -85,7 +85,7 @@ export default function App() {
         <div className="sidebar-logo">
           <div className="logo-mark">
             <div className="logo-icon">
-              <img src="/logo.png" alt="OrderNest" style={{ width: 28, height: 28, borderRadius: 4, objectFit: 'cover' }} />
+              <img src="/logo.png?v=5" alt="OrderNest" style={{ width: 46, height: 46, borderRadius: 10, objectFit: 'contain' }} />
             </div>
             <div>
               <div className="logo-text">OrderNest</div>
