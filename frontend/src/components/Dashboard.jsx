@@ -25,25 +25,25 @@ export default function Dashboard({ toast }) {
       icon: '📦',
       value: stats.total_products,
       label: 'Total Products',
-      style: { '--stat-bg': 'rgba(99,102,241,0.12)', '--stat-border': 'rgba(99,102,241,0.35)' },
+      style: { '--stat-bg': 'rgba(249,115,22,0.1)', '--stat-border': 'rgba(249,115,22,0.35)' },
     },
     {
       icon: '👥',
       value: stats.total_customers,
       label: 'Total Customers',
-      style: { '--stat-bg': 'rgba(59,130,246,0.12)', '--stat-border': 'rgba(59,130,246,0.35)' },
+      style: { '--stat-bg': 'rgba(37,99,235,0.08)', '--stat-border': 'rgba(37,99,235,0.3)' },
     },
     {
       icon: '🛒',
       value: stats.total_orders,
       label: 'Total Orders',
-      style: { '--stat-bg': 'rgba(16,185,129,0.12)', '--stat-border': 'rgba(16,185,129,0.35)' },
+      style: { '--stat-bg': 'rgba(22,163,74,0.08)', '--stat-border': 'rgba(22,163,74,0.3)' },
     },
     {
       icon: '⚠️',
       value: stats.low_stock_products?.length || 0,
       label: 'Low Stock Alerts',
-      style: { '--stat-bg': 'rgba(245,158,11,0.12)', '--stat-border': 'rgba(245,158,11,0.35)' },
+      style: { '--stat-bg': 'rgba(217,119,6,0.1)', '--stat-border': 'rgba(217,119,6,0.35)' },
     },
   ];
 

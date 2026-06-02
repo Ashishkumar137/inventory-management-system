@@ -73,7 +73,9 @@ export default function App() {
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-logo">
           <div className="logo-mark">
-            <div className="logo-icon">🪺</div>
+            <div className="logo-icon">
+              <img src="/logo.png" alt="OrderNest" style={{ width: 28, height: 28, borderRadius: 4, objectFit: 'cover' }} />
+            </div>
             <div>
               <div className="logo-text">OrderNest</div>
               <div className="logo-sub">Inventory & Orders</div>
